@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>幾隻貓團購專區</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--dark:#1a1a2e;--accent:#e94560;--gold:#f5a623;--cream:#faf9f6}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans TC',sans-serif;background:var(--cream);color:#333;min-height:100vh}
+
+.hero{background:linear-gradient(135deg,#1a1a2e 0%,#16213e 50%,#0f3460 100%);color:#fff;text-align:center;padding:40px 20px 36px;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;width:300px;height:300px;background:radial-gradient(circle,rgba(233,69,96,.2),transparent);top:-100px;right:-80px;border-radius:50%}
+.hero::after{content:'';position:absolute;width:200px;height:200px;background:radial-gradient(circle,rgba(245,166,35,.15),transparent);bottom:-60px;left:-40px;border-radius:50%}
+.hero h1{font-size:1.6rem;margin-bottom:8px;position:relative;letter-spacing:1px}
+.hero .sub{font-size:.9rem;opacity:.8;position:relative}
+
+.notice{background:linear-gradient(90deg,var(--accent),#c0392b);color:#fff;text-align:center;padding:12px 16px;font-size:.85rem;font-weight:600}
+
+.cards{max-width:600px;margin:20px auto;padding:0 16px;display:flex;flex-direction:column;gap:16px}
+
+.group-card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,.08);border:1px solid #eee;transition:transform .2s,box-shadow .2s;cursor:pointer;text-decoration:none;color:inherit;display:block}
+.group-card:active{transform:scale(.98)}
+
+.card-banner{padding:20px 20px 16px;position:relative}
+.card-banner .emoji{font-size:2.2rem;margin-bottom:8px}
+.card-banner h2{font-size:1.15rem;font-weight:800;margin-bottom:4px}
+.card-banner .brand{font-size:.8rem;color:#888;margin-bottom:10px}
+.card-banner .desc{font-size:.82rem;line-height:1.5;color:#555}
+
+.card-meta{display:flex;border-top:1px solid #f0f0f0}
+.card-meta .meta-item{flex:1;padding:12px;text-align:center;font-size:.75rem;color:#888}
+.card-meta .meta-item strong{display:block;font-size:.9rem;color:#333;margin-bottom:2px}
+.card-meta .meta-item:not(:last-child){border-right:1px solid #f0f0f0}
+
+.card-cta{display:flex;align-items:center;justify-content:center;gap:6px;padding:14px;font-weight:700;font-size:.95rem;color:#fff}
+
+.card-1 .card-banner{border-left:4px solid #b22222}
+.card-1 .card-cta{background:linear-gradient(90deg,#b22222,#8b0000)}
+
+.card-2 .card-banner{border-left:4px solid #5c3317}
+.card-2 .card-cta{background:linear-gradient(90deg,#5c3317,#3a1a08)}
+
+.card-3 .card-banner{border-left:4px solid #2e5e3e}
+.card-3 .card-cta{background:linear-gradient(90deg,#2e5e3e,#1a3a28)}
+
+.countdown{font-size:.78rem;display:inline-block;background:#f5f0e8;color:#666;padding:3px 10px;border-radius:12px;margin-top:8px;font-weight:600}
+.countdown.urgent{background:#fde8e8;color:#c0392b}
+
+.footer{text-align:center;padding:30px 16px;font-size:.78rem;color:#999;line-height:1.6}
+
+@media(min-width:700px){
+  .cards{max-width:700px}
+}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>幾隻貓團購專區</h1>
+  <div class="sub">年節補貨一次搞定 · 點選下方開始選購</div>
+</div>
+
+<div class="notice" id="urgentNotice" style="display:none"></div>
+
+<div class="cards">
+
+  <a class="group-card card-1" href="https://leilei1221.github.io/group-buy-fumei/" target="_blank">
+    <div class="card-banner">
+      <div class="emoji">🏮</div>
+      <h2>富美年菜單品及補貨團</h2>
+      <div class="brand">富美食品</div>
+      <div class="desc">佛跳牆、筍絲蹄膀、燉雞湯、醉蝦、鰻魚米糕⋯⋯25 道經典年菜＆點心自由選，喜歡的才上桌！</div>
+      <div class="countdown" id="cd1"></div>
+    </div>
+    <div class="card-meta">
+      <div class="meta-item"><strong>25 項</strong>商品</div>
+      <div class="meta-item"><strong>$120 起</strong>價格</div>
+      <div class="meta-item"><strong>滿$3,000</strong>免運</div>
+    </div>
+    <div class="card-cta">前往選購 →</div>
+  </a>
+
+  <a class="group-card card-2" href="https://leilei1221.github.io/group-buy-bagel2/" target="_blank">
+    <div class="card-banner">
+      <div class="emoji">🥯</div>
+      <h2>布朗主廚貝果補貨團</h2>
+      <div class="brand">布朗主廚 新食感貝果專賣</div>
+      <div class="desc">冬季限定草莓系列登場！外酥內Q的顛覆口感貝果，加上冰心貝也納、雪藏銅鑼燒、法國麵包，共 22 款</div>
+      <div class="countdown" id="cd2"></div>
+    </div>
+    <div class="card-meta">
+      <div class="meta-item"><strong>22 項</strong>商品</div>
+      <div class="meta-item"><strong>$38 起</strong>價格</div>
+      <div class="meta-item"><strong>含運組合</strong>或滿$1,200</div>
+    </div>
+    <div class="card-cta">前往選購 →</div>
+  </a>
+
+  <a class="group-card card-3" href="https://leilei1221.github.io/group-buy-snack/" target="_blank">
+    <div class="card-banner">
+      <div class="emoji">🍵</div>
+      <h2>澎玉191果乾 × 博雅齋紅烏龍</h2>
+      <div class="brand">澎玉191 精品果乾 ＋ 博雅齋自然茶園</div>
+      <div class="desc">米其林三星連續10年得獎紅烏龍好茶，搭配職人手作天然果乾、堅果零嘴，年節送禮自用兩相宜</div>
+      <div class="countdown" id="cd3"></div>
+    </div>
+    <div class="card-meta">
+      <div class="meta-item"><strong>21 項</strong>商品</div>
+      <div class="meta-item"><strong>$50 起</strong>價格</div>
+      <div class="meta-item"><strong>滿$1,500</strong>免運</div>
+    </div>
+    <div class="card-cta">前往選購 →</div>
+  </a>
+
+</div>
+
+<div class="footer">
+  幾隻貓團購 · 年節備貨專區<br>
+  有問題請私訊團主
+</div>
+
+<script>
+const DEADLINES = [
+  { el: 'cd1', date: new Date('2027-01-09T17:00:00+08:00'), label: '富美年菜' },
+  { el: 'cd2', date: new Date('2026-12-22T17:00:00+08:00'), label: '布朗貝果' },
+  { el: 'cd3', date: new Date('2026-12-22T17:00:00+08:00'), label: '果乾茶葉' },
+];
+
+function updateAll(){
+  const now = Date.now();
+  let urgentList = [];
+
+  DEADLINES.forEach(d => {
+    const el = document.getElementById(d.el);
+    const diff = d.date - now;
+    if(diff <= 0){
+      el.textContent = '已結單';
+      el.classList.add('urgent');
+      return;
+    }
+    const days = Math.floor(diff/86400000);
+    const hrs = Math.floor(diff%86400000/3600000);
+    const mins = Math.floor(diff%3600000/60000);
+
+    if(days > 0){
+      el.textContent = `倒數 ${days}天 ${hrs}時`;
+    } else {
+      el.textContent = `倒數 ${hrs}時 ${mins}分`;
+      el.classList.add('urgent');
+    }
+
+    if(days <= 2) urgentList.push(d.label);
+  });
+
+  const notice = document.getElementById('urgentNotice');
+  if(urgentList.length > 0){
+    notice.style.display = 'block';
+    notice.textContent = `⏰ ${urgentList.join('、')} 即將結單，把握最後機會！`;
+  }
+}
+
+updateAll();
+setInterval(updateAll, 60000);
+</script>
+</body>
+</html>
